@@ -1,0 +1,75 @@
+diff --git a/_misc/spikes/7176-onion-skin/motion-view-native/native.diff b/_misc/spikes/7176-onion-skin/motion-view-native/native.diff
+index 365f2359009..dc8ff2cb81e 100644
+--- a/_misc/spikes/7176-onion-skin/motion-view-native/native.diff
++++ b/_misc/spikes/7176-onion-skin/motion-view-native/native.diff
+@@ -5929,10 +5929,10 @@ index 00000000000..ddf10af2a70
+ +}  // namespace blender
+ diff --git a/source/blender/editors/animation/anim_motion_view.cc b/source/blender/editors/animation/anim_motion_view.cc
+ new file mode 100644
+-index 00000000000..51956619f74
++index 00000000000..0371da577a7
+ --- /dev/null
+ +++ b/source/blender/editors/animation/anim_motion_view.cc
+-@@ -0,0 +1,1914 @@
++@@ -0,0 +1,1965 @@
+ +/* SPDX-FileCopyrightText: 2026 Bforartists Authors
+ + *
+ + * SPDX-License-Identifier: GPL-2.0-or-later */
+@@ -7314,6 +7314,57 @@ index 00000000000..51956619f74
+ +      }
+ +    }
+ +  }
+++  /* Preserve an existing point hover while crossing either adjacent visible segment.
+++   * This is retention only: clicking or entering from off path still needs a point hit. */
+++  if (best_path < 0 && r.pick_valid && !r.forced_pick) {
+++    const float retain_radius = set.pick_radius * U.pixelsize;
+++    for (const int pi : plan->paths.index_range()) {
+++      const PathData &pd = *plan->paths[pi];
+++      if (pd.subject_id != r.pick_subject || pd.label != r.pick_label) {
+++        continue;
+++      }
+++      for (const int i : pd.frames.index_range()) {
+++        if (pd.frames[i] != r.pick_frame || !(pd.flags[i] & 1)) {
+++          continue;
+++        }
+++        float a[2];
+++        if (ED_view3d_project_float_global(region, pd.pos[i], a, V3D_PROJ_TEST_NOP) !=
+++            V3D_PROJ_RET_OK)
+++        {
+++          continue;
+++        }
+++        for (const int j : {i - 1, i + 1}) {
+++          if (j < 0 || j >= pd.pos.size() || !(pd.flags[j] & 1)) {
+++            continue;
+++          }
+++          float b[2];
+++          if (ED_view3d_project_float_global(region, pd.pos[j], b, V3D_PROJ_TEST_NOP) !=
+++              V3D_PROJ_RET_OK)
+++          {
+++            continue;
+++          }
+++          const float2 origin(a[0], a[1]);
+++          const float2 segment = float2(b[0], b[1]) - origin;
+++          const float length_sq = math::dot(segment, segment);
+++          if (length_sq <= 0.0f) {
+++            continue;
+++          }
+++          const float u = math::dot(mval - origin, segment) / length_sq;
+++          if (u > 0.0f && u < 1.0f &&
+++              math::distance(origin + u * segment, mval) < retain_radius)
+++          {
+++            best_path = pi;
+++            best_point = i;
+++            break;
+++          }
+++        }
+++        break;
+++      }
+++      if (best_path >= 0) {
+++        break;
+++      }
+++    }
+++  }
+ +  bool changed = false;
+ +  if (best_path >= 0) {
+ +    const PathData &pd = *plan->paths[best_path];

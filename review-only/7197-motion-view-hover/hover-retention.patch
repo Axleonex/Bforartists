@@ -1,0 +1,62 @@
+diff --git a/source/blender/editors/animation/anim_motion_view.cc b/source/blender/editors/animation/anim_motion_view.cc
+index 51956619..0371da57 100644
+--- a/source/blender/editors/animation/anim_motion_view.cc
++++ b/source/blender/editors/animation/anim_motion_view.cc
+@@ -1379,6 +1379,57 @@ static void pick_update(bContext * /*C*/, ARegion *region, const float2 mval, co
+       }
+     }
+   }
++  /* Preserve an existing point hover while crossing either adjacent visible segment.
++   * This is retention only: clicking or entering from off path still needs a point hit. */
++  if (best_path < 0 && r.pick_valid && !r.forced_pick) {
++    const float retain_radius = set.pick_radius * U.pixelsize;
++    for (const int pi : plan->paths.index_range()) {
++      const PathData &pd = *plan->paths[pi];
++      if (pd.subject_id != r.pick_subject || pd.label != r.pick_label) {
++        continue;
++      }
++      for (const int i : pd.frames.index_range()) {
++        if (pd.frames[i] != r.pick_frame || !(pd.flags[i] & 1)) {
++          continue;
++        }
++        float a[2];
++        if (ED_view3d_project_float_global(region, pd.pos[i], a, V3D_PROJ_TEST_NOP) !=
++            V3D_PROJ_RET_OK)
++        {
++          continue;
++        }
++        for (const int j : {i - 1, i + 1}) {
++          if (j < 0 || j >= pd.pos.size() || !(pd.flags[j] & 1)) {
++            continue;
++          }
++          float b[2];
++          if (ED_view3d_project_float_global(region, pd.pos[j], b, V3D_PROJ_TEST_NOP) !=
++              V3D_PROJ_RET_OK)
++          {
++            continue;
++          }
++          const float2 origin(a[0], a[1]);
++          const float2 segment = float2(b[0], b[1]) - origin;
++          const float length_sq = math::dot(segment, segment);
++          if (length_sq <= 0.0f) {
++            continue;
++          }
++          const float u = math::dot(mval - origin, segment) / length_sq;
++          if (u > 0.0f && u < 1.0f &&
++              math::distance(origin + u * segment, mval) < retain_radius)
++          {
++            best_path = pi;
++            best_point = i;
++            break;
++          }
++        }
++        break;
++      }
++      if (best_path >= 0) {
++        break;
++      }
++    }
++  }
+   bool changed = false;
+   if (best_path >= 0) {
+     const PathData &pd = *plan->paths[best_path];
