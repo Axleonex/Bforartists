@@ -1,0 +1,24 @@
+# Review only: BoneCraft joint-placement evidence (#7201)
+
+This packet is a reference fixture and test results, **not the full BoneCraft add-on, a native Rigging Kit implementation, or a PR for master.** It is based on the research revision fc42737a4fa74e5fced8e97d0a79fe16564aef46 so the exact pinned Round 4 limb-finder modules are available. Intended purpose: discuss whether reviewed marker placement or a narrow test fixture belongs in Bforartists' planned Rigging Kit; confirm the target branch first.
+
+## What is useful
+
+- A joint proposal is not an accepted joint: the artist must confirm required markers, and the final arm uses the edited locations.
+- The provided synthetic two-bone arm refuses skipped/wrong-order confirmation without creating objects or armatures. Corrected left/right elbows produce ordinary connected bones that pose in both Blender and Bforartists, with no embedded scripts or constraints.
+- The separate actual BoneCraft wizard fixture tests the current public add-on (9.4 snapshot): omitted required wrist is refused, incomplete generation creates no rig, unconfirmed optional elbows use proportions, confirmed corrections are respected by generated forearm bones. Not a replacement for the Rigging Kit architecture.
+- Synthetic comparisons: old BoneCraft guesses level positions on fragmented sloping forearms; current kernel preserves slope but still needs manual review. Connected asymmetric arm marker error range was 41–113 mm for BoneCraft and 43–515 mm for pinned Round 4, on these inputs only. Arms are not welded to torso. On fragmented islands Round 4 correctly refuses to guess; BoneCraft may propose with errors up to 237 mm. No automatic fallback is warranted. Torso-ray rejection is not comparable to BoneCraft's global detector. Full results are included, not a claim of superior detection on characters generally.
+
+## Reproduce
+
+Use a disposable working directory; copy packet files if keeping this branch clean. No installing add-ons, production assets, embedded script execution, or network access from fixtures. Python/Blender process executes explicitly invoked fixture code and the pinned kernel from the local clone. Obtain the public Toolkit Git repository separately at https://github.com/Axleonex/B4Artists_Toolkit and ensure commits ad54a3d43ef8d478ebf1cb7e5b0088dbf90180a9 (old), 0d9d05c5dc763fadc0467c11367a2cad959fffcc (new), and 0b6d835ab7da08ae152fd97f8471e5e84f8feb9f (9.4.0 tag commit) are present. Their current geometry kernel matches blob 2ff4e5ebb03757219b1746e074b2d341e8551bb2. Set environment variable BONECRAFT_REFERENCE_REPO to that local clone. Run `python compare_markers.py` to regenerate marker-comparison.json (also supplied for standalone acceptance).
+
+Run the two-bone acceptance fixture without a Toolkit clone: `blender --background --factory-startup --disable-autoexec --python-exit-code 7 --python review_acceptance.py`. Use either stock Blender or Bforartists. For `surfaced_compare.py`, also point BFA_ROUND4_ROOT at the unchanged _misc/spikes/7178-drop-rig-part/round4/bfa_rigging directory in the pinned research checkout (defaults to that folder when run here). The namespace loader intentionally uses the four original reference modules without importing the full prototype add-on. Run with identical Bforartists flags to regenerate surfaced-results.json.
+
+For the optional direct BoneCraft wizard smoke test, check out the exact new Toolkit commit, set BONE_TEST_ROOT to its bonecraft directory (containing boneforge and tests), and run the same headless command with actual_wizard_review.py. This is testing public BoneCraft only in an isolated process, not modifying or installing anything in an artist's profile. No code from BoneCraft itself is copied into this branch.
+
+Retests on published packet candidate: kernel comparison and surfaced benchmark regenerated JSON values exactly matching the supplied results, and both left and right edited-marker acceptance cases passed on Bforartists 5.3 Alpha (0a1ca45552db) and Blender 5.2.2 LTS. Round 4 files are byte-identical to the pinned research revision and are not duplicated or modified. Direct wizard test was also re-run on public snapshot 0d9d05c, unpacked from a Git archive, and exited 0. Direct registration emitted a preferences KeyError diagnostic, and collection UI and correctives integrations were skipped; the explicit marker assertions passed, not those integrations. See results.md for gates.
+
+No native fallback, UI, asset contract, production rig, or latest Rigging Kit integration is claimed. Keep VRChat, VRM, MMD and full BoneCraft features separate. Confirm current maintainer target before proposing a narrow native patch.
+
+For discussion: https://github.com/Bforartists/Bforartists/issues/7201

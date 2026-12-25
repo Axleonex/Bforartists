@@ -1,0 +1,257 @@
+{
+  "host": "5.3.0 Alpha",
+  "fixtures": {
+    "connected": {
+      "LEFT": {
+        "ground_truth": [
+          [
+            0.1899999976158142,
+            0.0,
+            1.399999976158142
+          ],
+          [
+            0.4399999976158142,
+            0.0,
+            1.2799999713897705
+          ],
+          [
+            0.6800000071525574,
+            0.0,
+            1.1399999856948853
+          ]
+        ],
+        "bonecraft_mm": {
+          "shoulder": 50.458,
+          "elbow": 41.149,
+          "wrist": 97.118
+        },
+        "bonecraft_confidence": [
+          "ADJUST",
+          "ADJUST",
+          "ADJUST"
+        ],
+        "forearm": {
+          "hit": true,
+          "found": true,
+          "reason": "",
+          "errors_mm": {
+            "shoulder": 514.837,
+            "elbow": 51.69,
+            "wrist": 383.556
+          }
+        },
+        "ambiguous_torso": {
+          "hit": true,
+          "found": false,
+          "reason": "no limb here: the surface under the cursor is open or thicker than a limb"
+        },
+        "manual_ground_truth_confirmation": "PASS"
+      },
+      "RIGHT": {
+        "ground_truth": [
+          [
+            -0.1899999976158142,
+            0.0,
+            1.399999976158142
+          ],
+          [
+            -0.4399999976158142,
+            0.0,
+            1.3700000047683716
+          ],
+          [
+            -0.6800000071525574,
+            0.0,
+            1.309999942779541
+          ]
+        ],
+        "bonecraft_mm": {
+          "shoulder": 50.0,
+          "elbow": 66.91,
+          "wrist": 113.029
+        },
+        "bonecraft_confidence": [
+          "ADJUST",
+          "ADJUST",
+          "ADJUST"
+        ],
+        "forearm": {
+          "hit": true,
+          "found": true,
+          "reason": "",
+          "errors_mm": {
+            "shoulder": 462.373,
+            "elbow": 42.72,
+            "wrist": 348.396
+          }
+        },
+        "ambiguous_torso": {
+          "hit": true,
+          "found": false,
+          "reason": "no limb here: the surface under the cursor is open or thicker than a limb"
+        },
+        "manual_ground_truth_confirmation": "PASS"
+      }
+    },
+    "segmented": {
+      "LEFT": {
+        "ground_truth": [
+          [
+            0.1899999976158142,
+            0.0,
+            1.399999976158142
+          ],
+          [
+            0.4399999976158142,
+            0.0,
+            1.2799999713897705
+          ],
+          [
+            0.6800000071525574,
+            0.0,
+            1.1399999856948853
+          ]
+        ],
+        "bonecraft_mm": {
+          "shoulder": 24.148,
+          "elbow": 129.433,
+          "wrist": 106.83
+        },
+        "bonecraft_confidence": [
+          "ADJUST",
+          "ADJUST",
+          "ADJUST"
+        ],
+        "forearm": {
+          "hit": true,
+          "found": false,
+          "reason": "too short for the part (24 cm): an end piece such as a hand or a foot; the limb above it is not reached"
+        },
+        "ambiguous_torso": {
+          "hit": true,
+          "found": false,
+          "reason": "no limb here: the surface under the cursor is open or thicker than a limb"
+        }
+      },
+      "RIGHT": {
+        "ground_truth": [
+          [
+            -0.1899999976158142,
+            0.0,
+            1.399999976158142
+          ],
+          [
+            -0.4399999976158142,
+            0.0,
+            1.3700000047683716
+          ],
+          [
+            -0.6800000071525574,
+            0.0,
+            1.309999942779541
+          ]
+        ],
+        "bonecraft_mm": {
+          "shoulder": 50.0,
+          "elbow": 85.839,
+          "wrist": 148.571
+        },
+        "bonecraft_confidence": [
+          "ADJUST",
+          "ADJUST",
+          "ADJUST"
+        ],
+        "forearm": {
+          "hit": true,
+          "found": false,
+          "reason": "too short for the part (22 cm): an end piece such as a hand or a foot; the limb above it is not reached"
+        },
+        "ambiguous_torso": {
+          "hit": true,
+          "found": false,
+          "reason": "no limb here: the surface under the cursor is open or thicker than a limb"
+        }
+      }
+    },
+    "fragmented": {
+      "LEFT": {
+        "ground_truth": [
+          [
+            0.1899999976158142,
+            0.0,
+            1.399999976158142
+          ],
+          [
+            0.4399999976158142,
+            0.0,
+            1.2799999713897705
+          ],
+          [
+            0.6800000071525574,
+            0.0,
+            1.1399999856948853
+          ]
+        ],
+        "bonecraft_mm": {
+          "shoulder": 81.675,
+          "elbow": 158.072,
+          "wrist": 236.56
+        },
+        "bonecraft_confidence": [
+          "ADJUST",
+          "ADJUST",
+          "ADJUST"
+        ],
+        "forearm": {
+          "hit": true,
+          "found": false,
+          "reason": "too short for the part (18 cm): an end piece such as a hand or a foot; the limb above it is not reached"
+        },
+        "ambiguous_torso": {
+          "hit": true,
+          "found": false,
+          "reason": "no limb here: the surface under the cursor is open or thicker than a limb"
+        }
+      },
+      "RIGHT": {
+        "ground_truth": [
+          [
+            -0.1899999976158142,
+            0.0,
+            1.399999976158142
+          ],
+          [
+            -0.4399999976158142,
+            0.0,
+            1.3700000047683716
+          ],
+          [
+            -0.6800000071525574,
+            0.0,
+            1.309999942779541
+          ]
+        ],
+        "bonecraft_mm": {
+          "shoulder": 9.574,
+          "elbow": 66.127,
+          "wrist": 148.579
+        },
+        "bonecraft_confidence": [
+          "ADJUST",
+          "ADJUST",
+          "ADJUST"
+        ],
+        "forearm": {
+          "hit": true,
+          "found": false,
+          "reason": "too short for the part (15 cm): an end piece such as a hand or a foot; the limb above it is not reached"
+        },
+        "ambiguous_torso": {
+          "hit": true,
+          "found": false,
+          "reason": "no limb here: the surface under the cursor is open or thicker than a limb"
+        }
+      }
+    }
+  }
+}
